@@ -1,9 +1,8 @@
 use laravel::prelude::*;
-
-use crate::http::handlers::welcome;
+use serde_json::json;
 
 pub fn routes(route: &mut Router) {
-    route.get("/", welcome::show);
+    route.get("/", async || Json(json!({ "message": "hello from laravel rust" })));
 
     route.fallback(async || laravel::abort(404));
 }
